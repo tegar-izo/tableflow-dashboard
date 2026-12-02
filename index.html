@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableFlow — Peta Kondisi Meja</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><b>TableFlow</b><small>F&B Operations</small></div></div>
+    <div class="workspace"><span class="dot"></span> Demo Restaurant <small>▾</small></div>
+    <nav>
+      <a class="active" href="#overview">▦ <span>Ringkasan</span></a>
+      <a href="#floorplan">⌗ <span>Peta Meja</span></a>
+      <a href="#activity">◷ <span>Aktivitas</span></a>
+      <a href="#zones">⌖ <span>Zona Kamera</span></a>
+      <a href="#settings">⚙ <span>Pengaturan</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="avatar">AD</div><div><b>Admin Demo</b><small>Administrator</small></div><span class="more">•••</span></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">RABU, 2 DESEMBER 2026</p><h1>Monitoring Kondisi Meja</h1><p class="muted">Lihat kondisi meja berdasarkan tata letak area makan.</p></div><div class="header-actions"><span class="connection"><i></i> Sistem terhubung</span><button class="primary" id="refresh">↻ Perbarui</button></div></header>
+    <section class="stats" id="overview">
+      <article class="stat"><span>Total meja</span><strong id="total">24</strong><small>Di 3 zona pemantauan</small></article>
+      <article class="stat"><span>Terisi</span><strong id="occupied">12</strong><small class="neutral">Sedang digunakan</small></article>
+      <article class="stat attention"><span>Perlu diperiksa</span><strong id="inspection">4</strong><small>Menunggu pemeriksaan staf</small></article>
+      <article class="stat"><span>Siap digunakan</span><strong id="ready">6</strong><small>Sudah dikonfirmasi</small></article>
+    </section>
+    <section class="panel floor-panel" id="floorplan">
+      <div class="panel-head floor-head"><div><h2>Peta Area Makan</h2><p class="muted">Pilih meja pada denah untuk melihat detail dan memperbarui statusnya.</p></div><div class="floor-controls"><div class="floor-tabs" role="group" aria-label="Pilih lantai"><button class="floor-tab active" data-floor="Lantai 1">Lantai 1</button><button class="floor-tab" data-floor="Lantai 2">Lantai 2</button><button class="floor-tab" data-floor="Lantai 3">Lantai 3</button></div><span class="camera-state" id="cameraState"><i></i> Kamera online</span></div></div>
+      <div class="legend"><span><i class="ready"></i> Siap digunakan</span><span><i class="occupied"></i> Terisi</span><span><i class="inspect"></i> Perlu diperiksa</span><span><i class="clean"></i> Sedang dibersihkan</span></div>
+      <div class="map-layout">
+        <div class="floor-map-wrap"><div class="map-meta"><span id="mapTitle">LANTAI 1 · AREA MAKAN</span><span>Denah ilustratif</span></div><div class="floor-map" id="floorMap"><div class="map-wall wall-top"></div><div class="map-wall wall-left"></div><div class="map-wall wall-right"></div><div class="map-zone-label label-window">JENDELA</div><div class="map-zone-label label-counter">AREA SERVIS / COUNTER</div><div class="map-zone-label label-entrance">PINTU MASUK</div><div class="map-aisle">JALUR SIRKULASI</div><div id="tableNodes"></div></div><p class="map-caption">Posisi dan jumlah meja pada tampilan ini merupakan simulasi tata letak. Sesuaikan dengan denah lokasi sebenarnya.</p></div>
+        <aside class="table-detail" id="tableDetail"><div class="detail-empty"><div class="detail-icon">⌖</div><b>Pilih meja pada denah</b><p>Informasi kondisi, waktu perubahan status, dan tindakan staf akan muncul di sini.</p></div></aside>
+      </div>
+    </section>
+    <section class="lower-grid">
+      <article class="panel activity-panel" id="activity"><div class="panel-head"><div><h2>Aktivitas Terbaru</h2><p class="muted">Perubahan status yang tercatat di sistem.</p></div><a href="#activity">Lihat semua →</a></div><div id="activityList" class="activity-list"></div></article>
+      <article class="panel zone-panel" id="zones"><div class="panel-head"><div><h2>Status Kamera</h2><p class="muted">Koneksi perangkat per zona</p></div><span class="live">MONITORING</span></div>
+        <div class="zone"><div class="zone-icon">01</div><div class="zone-info"><b>Lantai 1</b><small>Kamera area makan</small></div><span class="online">Online</span></div>
+        <div class="zone"><div class="zone-icon">02</div><div class="zone-info"><b>Lantai 2</b><small>Kamera area makan</small></div><span class="online">Online</span></div>
+        <div class="zone"><div class="zone-icon">03</div><div class="zone-info"><b>Lantai 3</b><small>Data terakhir 11 menit lalu</small></div><span class="stale">Stale</span></div>
+        <div class="note"><b>Catatan sistem</b><p>Jika kamera terputus atau data terlambat, status meja ditandai perlu verifikasi. Sistem tidak otomatis menganggap meja kosong.</p></div>
+      </article>
+    </section>
+    <footer>TableFlow UI Prototype · Data dan denah simulasi untuk demonstrasi, bukan data operasional nyata.</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
